@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wasoom Khan | Premium Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #020203;
+            --bg-soft: #0a0a0f;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --text-soft: #c7c7d1;
+
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --glass-highlight: rgba(255, 255, 255, 0.1);
+
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            --container-width: 1280px;
+            --content-width: 1120px;
+
+            --section-space: clamp(6rem, 10vw, 9rem);
+            /* Slightly increased breathing room */
+            --container-pad: clamp(1.25rem, 4vw, 3rem);
+
+            --radius-lg: 24px;
+            --radius-md: 18px;
+
+            --grad-primary: linear-gradient(135deg, #a78bfa, #f472b6, #22d3ee);
+            --grad-accent: linear-gradient(135deg, #8b5cf6, #d946ef);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: clip;
+            max-width: 100%;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        /* Cinematic Film Grain Overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            overflow: clip;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: clip;
+            background: radial-gradient(circle at 50% 50%, var(--bg-soft) 0%, var(--bg-dark) 100%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.35;
+            animation: float 25s infinite ease-in-out alternate;
+            mix-blend-mode: screen;
+        }
+
+        .orb-1 {
+            width: 50vw;
+            height: 50vw;
+            background: #4c1d95;
+            top: -10%;
+            left: -10%;
+        }
+
+        .orb-2 {
+            width: 40vw;
+            height: 40vw;
+            background: #0891b2;
+            bottom: -20%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 30vw;
+            height: 30vw;
+            background: #a21caf;
+            top: 40%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(3%, 8%) scale(1.05);
+            }
+
+            100% {
+                transform: translate(-3%, -8%) scale(0.95);
+            }
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-card {
+            border-radius: var(--radius-lg);
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .display-font {
+            font-family: var(--font-display);
+            letter-spacing: -0.04em;
+            font-weight: 700;
+        }
+
+        .text-gradient {
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-soft);
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 40px;
+            height: 2px;
+            background: var(--grad-primary);
+            border-radius: 2px;
+        }
+
+        .container {
+            width: min(var(--container-width), 100%);
+            margin: 0 auto;
+            padding-left: var(--container-pad);
+            padding-right: var(--container-pad);
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-wrap {
+            width: min(var(--content-width), 100%);
+            margin: 0 auto;
+        }
+
+        section {
+            padding: var(--section-space) 0;
+            position: relative;
+        }
+
+        .section-shell {
+            display: grid;
+            gap: clamp(2.5rem, 4vw, 4rem);
+            min-width: 0;
+        }
+
+        .section-shell > * {
+            min-width: 0;
+        }
+
+        .section-head {
+            display: grid;
+            gap: 1rem;
+            max-width: 760px;
+            margin-bottom: 1rem;
+        }
+
+        .section-head.center {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            line-height: 1.05;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 640px;
+            line-height: 1.7;
+        }
+
+        .section-head.center .section-desc {
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.1rem 2.2rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-glow {
+            background: var(--grad-accent);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(217, 70, 239, 0.6);
+        }
+
+        .btn-glow:hover::after {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.15s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.3s;
+        }
+
+        .nav-wrapper {
+            position: fixed;
+            top: 1.5rem;
+            left: 0;
+            width: 100%;
+            max-width: 100vw;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            padding: 0 1.5rem;
+        }
+
+        nav {
+            width: min(980px, 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 0.75rem 1rem 0.75rem 1.5rem;
+            border-radius: 999px;
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.05em;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-cta {
+            padding: 0.7rem 1.6rem;
+            font-size: 0.95rem;
+        }
+
+        .hero {
+            min-height: 100vh;
+            padding-top: 10rem;
+            padding-bottom: 5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-inner {
+            width: min(1000px, 100%);
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.8rem, 9vw, 7.5rem);
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 780px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-panel {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hero-stat {
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--grad-primary);
+            opacity: 0.5;
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: clamp(3rem, 6vw, 6rem);
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            opacity: 0.85;
+            transition: transform 0.7s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .about-copy {
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .about-copy p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .stats-wrap {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            padding: 1.75rem;
+            border-radius: var(--radius-md);
+        }
+
+        .stat-box h4 {
+            font-size: 2.8rem;
+            font-family: var(--font-display);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .work-section .section-head {
+            margin-bottom: 2.5rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            aspect-ratio: 16 / 10;
+            background: #000;
+            cursor: pointer;
+        }
+
+        .video-card>a {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1;
+        }
+
+        .video-card>a::before {
+            content: "";
+            position: absolute;
+            inset: -8%;
+            background-image: var(--thumb-image);
+            background-size: cover;
+            background-position: center;
+            filter: blur(28px);
+            transform: scale(1.08);
+            opacity: 0.45;
+        }
+
+        .video-card img {
+            position: relative;
+            z-index: 1;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+            opacity: 0.6;
+            transform: scale(1.05);
+            transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .video-card:hover img {
+            opacity: 0.9;
+            transform: scale(1);
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .video-card:hover .play-btn {
+            transform: translate(-50%, -50%) scale(1.15);
+            background: var(--grad-accent);
+            border-color: transparent;
+            box-shadow: 0 0 30px rgba(217, 70, 239, 0.5);
+        }
+
+        .play-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+            margin-left: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover .play-btn svg {
+            transform: scale(1.1);
+        }
+
+        .video-info {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+            transform: translateY(15px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .video-card:hover .video-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .video-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .experience-list {
+            display: grid;
+            gap: 2.5rem;
+            width: min(950px, 100%);
+            margin: 2rem auto 0;
+            padding-left: clamp(1.5rem, 4vw, 3rem);
+            position: relative;
+        }
+
+        .exp-card {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            align-items: start;
+            position: relative;
+        }
+
+        .exp-card:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: calc(clamp(-1.5rem, -4vw, -3rem) - 1px);
+            top: 1.25rem;
+            bottom: -2.7rem;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 1;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            left: calc(clamp(-1.5rem, -4vw, -3rem) - 6px);
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #a78bfa;
+            box-shadow: 0 0 15px #a78bfa;
+            border: 2px solid var(--bg-dark);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .exp-card:hover::before {
+            background: #22d3ee;
+            box-shadow: 0 0 20px #22d3ee;
+            transform: scale(1.3);
+        }
+
+        .exp-date {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .exp-details h3 {
+            font-size: 1.6rem;
+            font-family: var(--font-display);
+            margin-bottom: 0.35rem;
+            color: #fff;
+        }
+
+        .exp-company {
+            display: inline-block;
+            color: #f472b6;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.2rem 0.8rem;
+            background: rgba(244, 114, 182, 0.1);
+            border-radius: 999px;
+            border: 1px solid rgba(244, 114, 182, 0.2);
+        }
+
+        /* --- NEW: Awards Section --- */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .award-card {
+            padding: 2rem;
+            text-align: center;
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .award-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(167, 139, 250, 0.1);
+            color: #a78bfa;
+        }
+
+        .award-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .award-info h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .award-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* -------------------------- */
+
+        .contact-block {
+            border-radius: 32px;
+            padding: clamp(2rem, 5vw, 4rem);
+        }
+
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(3rem, 6vw, 6rem);
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.05;
+            margin-bottom: 1rem;
+        }
+
+        .contact-meta {
+            margin-top: 2.5rem;
+        }
+
+        .contact-email {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            border-color: rgba(167, 139, 250, 0.65);
+            background: rgba(167, 139, 250, 0.12);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .social-links svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.25rem;
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 180px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #a78bfa;
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.15);
+        }
+
+        /* --- NEW: Footer --- */
+        footer {
+            padding: 2rem var(--container-pad) 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.05em;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-text a {
+            color: #a78bfa;
+            transition: color 0.3s ease;
+        }
+
+        .footer-text a:hover {
+            color: #22d3ee;
+        }
+
+        .projects-filter-shell {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            width: min(100%, 1210px);
+            margin: 0 auto 3rem;
+        }
+
+        .projects-filter {
+            display: flex;
+            gap: 0.9rem;
+            flex: 1;
+            width: 100%;
+            margin: 0;
+            padding: 0 0.25rem 0.6rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            scroll-snap-type: x proximity;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .projects-filter::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-nav {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            cursor: pointer;
+            transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .filter-nav:hover {
+            transform: translateY(-2px);
+            border-color: rgba(167, 139, 250, 0.65);
+            background: rgba(167, 139, 250, 0.12);
+        }
+
+        .filter-nav:disabled {
+            opacity: 0.35;
+            cursor: default;
+            transform: none;
+        }
+
+        .filter-nav svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .filter-btn {
+            flex: 0 0 auto;
+            background: transparent;
+            border: 2px solid var(--clr-bg-alt);
+            background-color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #000;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            font-family: var(--font-main);
+            white-space: nowrap;
+            scroll-snap-align: start;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--clr-accent-light);
+            color: purple;
+        }
+
+        .filter-btn.active {
+            background-color: rgb(83, 5, 83);
+            color: white;
+            border-color: var(--clr-accent);
+            box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .load-more-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+
+        .load-more-btn {
+            min-width: 180px;
+        }
+
+        /* ------------------ */
+
+        @media (max-width: 1024px) {
+
+            .about-grid,
+            .contact-wrap {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-img {
+                min-height: 400px;
+            }
+
+            .hero-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .awards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stat-box h4 {
+                font-size: 1rem;
+            }
+
+            :root {
+                --container-pad: 1rem;
+            }
+
+            section {
+                padding: clamp(4.5rem, 12vw, 6rem) 0;
+            }
+
+            .nav-wrapper {
+                top: 0.75rem;
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            nav {
+                gap: 0.75rem;
+                padding: 0.7rem 0.75rem 0.7rem 1rem;
+            }
+
+            .nav-logo {
+                font-size: 1.25rem;
+            }
+
+            .nav-cta {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+                flex-shrink: 0;
+            }
+
+            .hero {
+                padding-top: 7rem;
+                padding-bottom: 4rem;
+                min-height: auto;
+            }
+
+            .hero-inner {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.8rem, 15vw, 4.4rem);
+                line-height: 0.92;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                max-width: 32rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-btns {
+                gap: 0.9rem;
+            }
+
+            .hero-btns .btn {
+                width: min(100%, 14rem);
+            }
+
+            .hero-panel {
+                margin-top: 2.5rem;
+                gap: 1rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-filter {
+                gap: 0.75rem;
+                width: 100%;
+                margin: 0 auto 2.5rem;
+                padding-bottom: 0.35rem;
+            }
+
+            .projects-filter-shell {
+                gap: 0.55rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .filter-nav {
+                width: 40px;
+                height: 40px;
+            }
+
+            .filter-btn {
+                width: auto;
+                padding: 0.8rem 1.15rem;
+            }
+
+            .exp-card {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                width: min(100%, 34rem);
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-list {
+                padding-left: 0;
+                justify-items: center;
+            }
+
+            .exp-card::before,
+            .exp-card::after {
+                display: none;
+            }
+
+            .exp-date {
+                color: #a78bfa;
+                font-size: 1rem;
+            }
+
+            .hero-panel,
+            .stats-wrap {
+                justify-items: center;
+            }
+
+            .hero-stat,
+            .stat-box,
+            .award-card {
+                text-align: center;
+                width: 100%;
+            }
+
+            .contact-block {
+                padding: 1.5rem;
+            }
+
+            .contact-wrap {
+                gap: 2rem;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+
+            .contact-info .eyebrow {
+                justify-content: center;
+            }
+
+            .contact-info h2 {
+                font-size: clamp(2.4rem, 12vw, 3.6rem);
+            }
+
+            .contact-email {
+                font-size: clamp(1.1rem, 5.6vw, 1.5rem);
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .contact-form {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav-wrapper {
+                padding: 0 0.75rem;
+            }
+
+            nav {
+                padding: 0.65rem;
+                padding-left: 0.85rem;
+            }
+
+            .nav-cta {
+                padding: 0.75rem 0.95rem;
+                font-size: 0.82rem;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.35rem, 14vw, 3.5rem);
+            }
+
+            .eyebrow {
+                font-size: 0.72rem;
+                letter-spacing: 0.16em;
+                gap: 0.55rem;
+            }
+
+            .eyebrow::before {
+                width: 28px;
+            }
+
+            .section-title,
+            .contact-info h2 {
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <div class="mesh-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="nav-wrapper reveal">
+        <nav class="glass">
+            <div class="nav-logo">WK.</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="btn btn-glow nav-cta">Book a Call</a>
+        </nav>
+    </div>
+
+    <header class="hero container">
+        <div class="hero-inner">
+            <div class="eyebrow reveal">Premium Video Editor</div>
+            <h1 class="display-font reveal delay-1">
+                Crafting Digital<br>
+                <span class="text-gradient">Masterpieces.</span>
+            </h1>
+            <p class="reveal delay-2">
+                Elevating brands through cinematic motion, precise color science, and rhythm-driven storytelling
+                designed to capture and hold attention.
+            </p>
+            <div class="hero-btns reveal delay-2">
+                <a href="#work" class="btn btn-glow">Play Reel</a>
+                <a href="#about" class="btn btn-outline">My Process</a>
+            </div>
+
+            <div class="hero-panel reveal delay-2">
+                <div class="hero-stat glass">
+                    <strong>100+</strong>
+                    <span class="text-muted">Projects delivered across commercial & narrative</span>
+                </div>
+                <div class="hero-stat glass">
+                    <strong>5 Yrs</strong>
+                    <span class="text-muted">Mastering Premiere, Resolve & After Effects</span>
+                </div>
+                <div class="hero-stat glass">
+                    <strong>100%</strong>
+                    <span class="text-muted">Commitment to visual perfection & pace</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="container">
+        <div class="content-wrap section-shell">
+            <div class="about-grid">
+                <div class="about-img reveal">
+                    <img src="ChatGPT Image Apr 14, 2026, 05_51_49 PM.png" alt="Editing Setup">
+                </div>
+                <div class="about-content reveal delay-1">
+                    <div class="section-head">
+                        <div class="eyebrow">The Editor</div>
+                        <h2 class="display-font section-title">
+                            Mind Behind <span class="text-gradient">Motion.</span>
+                        </h2>
+                    </div>
+                    <div class="about-copy">
+                        <p>I am Wasoom Khan, a visionary video editor and colorist with a passion for building immersive
+                            digital narratives. My philosophy is absolute: every frame must earn its place.</p>
+                        <p>From high-impact commercial campaigns to raw, emotional documentary cuts, I blend technical
+                            precision with an instinctual feel for rhythm. The goal isn't just to cut footage
+                            together—it's to architect human emotion.</p>
+                    </div>
+                    <div class="stats-wrap">
+                        <div class="stat-box glass">
+                            <h4>4K+</h4>
+                            <span class="text-muted"
+                                style="letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Hours
+                                Timeline</span>
+                        </div>
+                        <div class="stat-box glass">
+                            <h4>Rec.709</h4>
+                            <span class="text-muted"
+                                style="letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase;">Color
+                                Science</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="container work-section">
+        <div class="content-wrap section-shell">
+            <div class="section-head center reveal">
+                <div class="eyebrow" style="justify-content:center;">Portfolio</div>
+                <h2 class="display-font section-title">Featured <span class="text-gradient">Cuts</span></h2>
+                <p class="section-desc">A curated vault of commercial edits, sound-designed trailers, and motion
+                    projects engineered for maximum impact.</p>
+            </div>
+
+            <div class="projects-filter-shell">
+                <button type="button" class="filter-nav" data-filter-nav="prev" aria-label="Scroll tabs left">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 10.83 12l4.58 4.59L14 18l-6-6 6-6z" /></svg>
+                </button>
+                <div class="projects-filter">
+                    <button class="filter-btn active" data-filter="all">All Overview</button>
+                    <button class="filter-btn" data-filter="SAAS">SAAS</button>
+                    <!-- <button class="filter-btn" data-filter="Long Format">Long Format</button>
+                        <button class="filter-btn" data-filter="Short Form">Short Format</button> -->
+
+                    <button class="filter-btn" data-filter="Event Recap">Event Recap</button>
+                    <button class="filter-btn" data-filter="UGC">UGC</button>
+                    <button class="filter-btn" data-filter="Color Grading">Color Grading</button>
+                    <button class="filter-btn" data-filter="Podcast">Podcast</button>
+                    <button class="filter-btn" data-filter="Real Estate">Real Estate</button>
+                    <button class="filter-btn" data-filter="Faceless">Faceless</button>
+                </div>
+                <button type="button" class="filter-nav" data-filter-nav="next" aria-label="Scroll tabs right">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.59 16.59 4.58-4.59-4.58-4.59L10 6l6 6-6 6z" /></svg>
+                </button>
+            </div>
+
+
+            <div class="video-grid">
+                <div class="video-card reveal" data-category="UGC">
+                    <a href="https://drive.google.com/file/d/1TGyEAx2KRg9MwfFqhlxygWOPFlMRt8EG/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=1TGyEAx2KRg9MwfFqhlxygWOPFlMRt8EG&sz=w1600"
+                            alt="SaaS Product" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>CloudScale Pro</h3>
+                        <p>Product Walkthrough • SaaS</p>
+                    </div>
+                </div>
+                <div class="video-card reveal delay-1" data-category="SAAS">
+                    <a href="https://drive.google.com/file/d/17B4oIepgLthHpdPHqnjTGJQ2vQW6PL34/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=17B4oIepgLthHpdPHqnjTGJQ2vQW6PL34&sz=w1600"
+                            alt="Tech Dashboard" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>Interface Dynamics</h3>
+                        <p>UI Animation • After Effects</p>
+                    </div>
+                </div>
+
+                <div class="video-card reveal" data-category="Real Estate">
+                    <a href="https://drive.google.com/file/d/1-zIGQ3J06DrEannT1T44_2FOmv7YSH43/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=1-zIGQ3J06DrEannT1T44_2FOmv7YSH43&sz=w1600"
+                            alt="SaaS Promo" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>WorkFlow AI</h3>
+                        <p>Explainer Video • Motion Graphics</p>
+                    </div>
+                </div>
+                <div class="video-card reveal delay-1" data-category="Real Estate">
+                    <a href="https://drive.google.com/file/d/1PNxeXuWVP33NFedILJt-7ZeHGN161egl/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=1PNxeXuWVP33NFedILJt-7ZeHGN161egl&sz=w1600"
+                            alt="SaaS Mobile" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>FinTech Solutions</h3>
+                        <p>App Showcase • Premium Edit</p>
+                    </div>
+                </div>
+
+                <div class="video-card reveal" data-category="Podcast">
+                    <a href="https://drive.google.com/file/d/1dyvSPHI1MT44eHunVcDM7m95PAMt3S0m/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=1dyvSPHI1MT44eHunVcDM7m95PAMt3S0m&sz=w1600"
+                            alt="Documentary" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>Echoes of North</h3>
+                        <p>Documentary Short • Storytelling</p>
+                    </div>
+                </div>
+                <div class="video-card reveal delay-1" data-category="Color Grading">
+                    <a href="https://drive.google.com/file/d/1yGLHWdaLAfIfxu9STOJuI8U6GgxSSQu6/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=1yGLHWdaLAfIfxu9STOJuI8U6GgxSSQu6&sz=w1600"
+                            alt="Interview" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>The Creative Mind</h3>
+                        <p>Full Interview • Multi-Cam</p>
+                    </div>
+                </div>
+                <div class="video-card reveal" data-category="Faceless">
+                    <a href="https://drive.google.com/file/d/1KGkeClPQYlsD5Ipc9JcTN6lc8dXFRdO2/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=1KGkeClPQYlsD5Ipc9JcTN6lc8dXFRdO2&sz=w1600"
+                            alt="Travel Vlog" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>Beyond Borders</h3>
+                        <p>Cinematic Travelogue • 15 Mins</p>
+                    </div>
+                </div>
+                <div class="video-card reveal delay-1" data-category="Faceless">
+                    <a href="https://drive.google.com/file/d/18ljytrLTJd_eWU1EzEDkCAdAB87WtAYF/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=18ljytrLTJd_eWU1EzEDkCAdAB87WtAYF&sz=w1600"
+                            alt="Series" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>Modern Tales</h3>
+                        <p>Web Series Pilot • Color Grading</p>
+                    </div>
+                </div>
+
+                <div class="video-card reveal" data-category="Event Recap">
+                    <a href="https://drive.google.com/file/d/10wNwmNfVIKxT56EfcMOEU0z5C8W5ROpa/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=10wNwmNfVIKxT56EfcMOEU0z5C8W5ROpa&sz=w1600"
+                            alt="Reel 1" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>Midnight Sequence</h3>
+                        <p>TikTok/Reel • Fast Cuts</p>
+                    </div>
+                </div>
+                <div class="video-card reveal delay-1" data-category="Event Recap">
+                    <a href="https://drive.google.com/file/d/1zH5w1c_E9_CR3hwAXW31OeHNOpm2YiRh/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=1zH5w1c_E9_CR3hwAXW31OeHNOpm2YiRh&sz=w1600"
+                            alt="Reel 2" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>Urban Vibe</h3>
+                        <p>Short Form • Music Sync</p>
+                    </div>
+                </div>
+                <div class="video-card reveal" data-category="UGC">
+                    <a href="https://drive.google.com/file/d/1LH3qmCjJua9LuHZ2Od68TpsnElXNTNBX/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=1LH3qmCjJua9LuHZ2Od68TpsnElXNTNBX&sz=w1600"
+                            alt="Reel 3" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>Tech Unboxing</h3>
+                        <p>Short Form • VFX Transitions</p>
+                    </div>
+                </div>
+                <div class="video-card reveal delay-1" data-category="UGC">
+                    <a href="https://drive.google.com/file/d/11sj6gZiAOVJ0Iv9EQQ1a8TIaAJfmG9UB/preview" target="_blank"
+                        rel="noopener noreferrer"><img
+                            src="https://drive.google.com/thumbnail?id=11sj6gZiAOVJ0Iv9EQQ1a8TIaAJfmG9UB&sz=w1600"
+                            alt="Reel 4" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg></div>
+                    <div class="video-info">
+                        <h3>Daily Grind</h3>
+                        <p>Lifestyle Short • Cinematic</p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="load-more-wrap">
+                <button type="button" class="btn btn-outline load-more-btn" data-load-more>Load More</button>
+            </div>
+    </section>
+
+    <section class="container">
+        <div class="content-wrap section-shell">
+            <div class="section-head center reveal">
+                <div class="eyebrow" style="justify-content:center;">Recognition</div>
+                <h2 class="display-font section-title">Awards & <span class="text-gradient">Press</span></h2>
+            </div>
+
+            <div class="awards-grid">
+                <div class="award-card glass reveal">
+                    <div class="award-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                    </div>
+                    <div class="award-info">
+                        <h4>Best Edit 2023</h4>
+                        <p>Global Indie Film Festival</p>
+                    </div>
+                </div>
+                <div class="award-card glass reveal delay-1">
+                    <div class="award-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                    </div>
+                    <div class="award-info">
+                        <h4>Vimeo Staff Pick</h4>
+                        <p>Featured for "Echoes of North"</p>
+                    </div>
+                </div>
+                <div class="award-card glass reveal delay-2">
+                    <div class="award-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                    </div>
+                    <div class="award-info">
+                        <h4>Colorist of the Year</h4>
+                        <p>Creative Arts Society 2021</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="container">
+        <div class="content-wrap section-shell">
+            <div class="section-head center reveal">
+                <div class="eyebrow" style="justify-content:center;">Timeline</div>
+                <h2 class="display-font section-title">Career <span class="text-gradient">Path</span></h2>
+            </div>
+
+            <div class="experience-list">
+                <div class="exp-card glass glass-card reveal">
+                    <div class="exp-date">2023 — Present</div>
+                    <div class="exp-details">
+                        <h3>Senior Video Editor</h3>
+                        <span class="exp-company">Nexus Creative Agency</span>
+                        <p class="text-muted">Leading post-production for Tier-1 commercial campaigns. Overseeing final
+                            color grades, sound mixing, and multi-format delivery workflows.</p>
+                    </div>
+                </div>
+
+                <div class="exp-card glass glass-card reveal delay-1">
+                    <div class="exp-date">2020 — 2023</div>
+                    <div class="exp-details">
+                        <h3>Lead Motion Designer</h3>
+                        <span class="exp-company">Studio Aurora</span>
+                        <p class="text-muted">Engineered dynamic 2D/3D sequences for tech brands. Collaborated with
+                            directors to establish visual rhythm before principal photography.</p>
+                    </div>
+                </div>
+
+                <div class="exp-card glass glass-card reveal delay-2">
+                    <div class="exp-date">2017 — 2020</div>
+                    <div class="exp-details">
+                        <h3>Color Grading Specialist</h3>
+                        <span class="exp-company">Independent</span>
+                        <p class="text-muted">Partnered with independent filmmakers to elevate visual aesthetics through
+                            precise node-based grading and raw footage processing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <div class="content-wrap">
+            <div class="contact-block glass reveal">
+                <div class="contact-wrap">
+                    <div class="contact-info">
+                        <div class="section-head" style="margin-bottom:0;">
+                            <div class="eyebrow">Book a Call</div>
+                            <h2 class="display-font">Ready to <span class="text-gradient">Roll?</span></h2>
+                        </div>
+                        <p style="margin-bottom: 2rem;">Got raw footage that needs a soul? Let’s architect a visual
+                            story that holds attention from the very first frame.</p>
+
+                        <div class="contact-email">wasoomkhanwork@gmail.com</div>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/wasoomkhan" target="_blank" rel="noopener noreferrer"
+                                aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95Zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 6.85A5.15 5.15 0 1 1 6.85 12 5.16 5.16 0 0 1 12 6.85Zm0 1.8A3.35 3.35 0 1 0 15.35 12 3.35 3.35 0 0 0 12 8.65Z" />
+                                </svg>
+                            </a>
+                            <a href="https://api.whatsapp.com/send/?phone=923325045848&text&type=phone_number&app_absent=0"
+                                target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M12.04 2A9.93 9.93 0 0 0 3.5 17.13L2 22l5-1.46A9.96 9.96 0 1 0 12.04 2Zm0 18.08a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.97.87.89-2.9-.2-.3a8.13 8.13 0 1 1 6.71 3.64Zm4.46-6.1c-.24-.12-1.43-.7-1.65-.78s-.38-.12-.54.12-.62.78-.76.94-.28.18-.52.06a6.63 6.63 0 0 1-1.95-1.2 7.24 7.24 0 0 1-1.33-1.66c-.14-.24 0-.37.1-.5s.24-.28.36-.42a1.58 1.58 0 0 0 .24-.4.44.44 0 0 0 0-.42c-.06-.12-.54-1.3-.74-1.79s-.39-.4-.54-.4h-.46a.89.89 0 0 0-.64.3 2.66 2.66 0 0 0-.82 2A4.62 4.62 0 0 0 8.8 13a10.62 10.62 0 0 0 4.06 3.59 13.91 13.91 0 0 0 1.36.5 3.3 3.3 0 0 0 1.52.1 2.49 2.49 0 0 0 1.62-1.14 2 2 0 0 0 .14-1.14c-.06-.11-.22-.17-.46-.29Z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/wasoom-khan-a21018265" target="_blank"
+                                rel="noopener noreferrer" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M5.37 3.5A1.87 1.87 0 1 1 3.5 5.37 1.87 1.87 0 0 1 5.37 3.5ZM3.8 8.09h3.14V20.5H3.8Zm5.11 0h3v1.69h.05a3.29 3.29 0 0 1 2.96-1.63c3.16 0 3.74 2.08 3.74 4.79v7.56h-3.13v-6.7c0-1.6 0-3.66-2.23-3.66s-2.58 1.74-2.58 3.54v6.82H8.91Z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <form id="contact-form" style="display: grid; gap: 1.25rem;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" name="user_name" placeholder="Director / Client Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" name="user_email" placeholder="hello@gmail.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" placeholder="Describe the vision, timeline, and scope..."
+                                    required></textarea>
+                            </div>
+                            <button type="submit" id="submit-btn" class="btn btn-glow" style="width:100%;">Initialize
+                                Project</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content reveal">
+                <div class="footer-logo">WK.</div>
+                <p class="footer-text">
+                    &copy;
+                    <script>document.write(new Date().getFullYear())</script> Wasoom Khan. Crafted with precision.<br>
+                    <a href="#">Privacy Policy</a> • <a href="#">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <script>
+        emailjs.init("Cz9VNhz7FbOuiE47U");
+
+        const form = document.getElementById("contact-form");
+        const btn = document.getElementById("submit-btn");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            btn.innerText = "Sending...";
+            btn.disabled = true;
+
+            emailjs.sendForm("service_3fvtlsa", "template_ix5q76h", this)
+                .then(function () {
+                    btn.innerText = "Sent ✅";
+                    form.reset();
+                }, function (error) {
+                    btn.innerText = "Try Again ❌";
+                    console.log(error);
+                });
+        });
+    </script>
+
+    <script>
+
+
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        function observeRevealElements(scope = document) {
+            scope.querySelectorAll('.reveal').forEach((el) => {
+                if (!el.dataset.revealObserved) {
+                    observer.observe(el);
+                    el.dataset.revealObserved = "true";
+                }
+            });
+        }
+
+        observeRevealElements();
+
+        const portfolioFilterContainer = document.querySelector(".projects-filter");
+        const filterPrevButton = document.querySelector('[data-filter-nav="prev"]');
+        const filterNextButton = document.querySelector('[data-filter-nav="next"]');
+        const portfolioGrid = document.querySelector(".video-grid");
+        const loadMoreButton = document.querySelector("[data-load-more]");
+        const initialAllCardsCount = 6;
+
+        let currentFilter = "all";
+        let visibleAllCardsCount = initialAllCardsCount;
+
+        function drivePreviewUrl(fileId) {
+            return `https://drive.google.com/file/d/${fileId}/preview`;
+        }
+
+        function driveThumbnailUrl(fileId) {
+            return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
+        }
+
+        const portfolioSections = [
+            {
+                label: "Wedding",
+                description: "Wedding Video",
+                ids: [
+                    "1T8dt2rd2iOR5oAL7q2j0WQPmvRFG_MZJ",
+                    "1x9obUnEl2e9eRgfPbkz3ewd_F9xUwEDQ",
+                    "1-BDlmYhzM9PHV8dBLURK7APY33QPP_jz"
+                ]
+            },
+            {
+                label: "UGC",
+                description: "UGC Video",
+                ids: [
+                    "1TGyEAx2KRg9MwfFqhlxygWOPFlMRt8EG",
+                    "11sj6gZiAOVJ0Iv9EQQ1a8TIaAJfmG9UB",
+                    "1rTgN8pITDcIdtoldXUmcWc7j4YkiSOuv",
+                    "1LH3qmCjJua9LuHZ2Od68TpsnElXNTNBX",
+                    "1C56AHtjFFtoK9NksjnZTgNTp-LPUiCI2"
+                ]
+            },
+            {
+                label: "Shortform HQ",
+                description: "Shortform Reel High Quality",
+                ids: [
+                    "1S6Eu7p-r2BPPvkQiwONpsGX7PeI4o4hQ",
+                    "1xJzJHlfNPP9o2fZNu8aCersoyEV-fmOq",
+                    "10T78EDYKt7-w3Kf3pfrQfPgep9AiCmcN",
+                    "15bOIVWvOaM2bOMIvDa-v7dxq1Q0gzDFd",
+                    "1Gj0XjwcI5iKfzSpSssTwBaAwC9Ja7r5-"
+                ]
+            },
+            {
+                label: "Magnets Media",
+                description: "Shortform Magnets Media",
+                ids: [
+                    "1CvRqXnRyd7Nw0Oymy2L_TdBXMhSk9daT",
+                    "1F-dBnMNievZoRMgg-6v3oQoksnWCt4fi",
+                    "1MTaCnvemiAfXx9jQ9MgztCWDNTOIG632",
+                    "1bfBiqyJaOgEtOTJOaj-xkUL4NTeZ6ZlQ",
+                    "1ZcMWkmBGCALZy7t7Q0QKwnb470wavKpw",
+                    "1Uu1S7a42i23hr3Fax54yrozBwJaF7q_h",
+                    "1yqWOMHf6tMC0X-jg060Q1ACgNVz9Uc-F",
+                    "1lCkUE37W7UFgW7k8tan20re5kJXJjQww",
+                    "1NNdO7zgs55UuNt7m40yoNGpVglmV7jz2"
+                ]
+            },
+            {
+                label: "SAAS Motion",
+                description: "SaaS Motion Graphic Video",
+                ids: [
+                    "17B4oIepgLthHpdPHqnjTGJQ2vQW6PL34",
+                    "1AUkNUo-bfFa5Hd-_bpnOz84WDHo1ky_o",
+                    "1THo0LYzq6iMoplAYtcdoBk0m9VrjCy2A"
+                ]
+            },
+            {
+                label: "Real Estate",
+                description: "Real Estate Video",
+                ids: [
+                    "1-zIGQ3J06DrEannT1T44_2FOmv7YSH43",
+                    "1APnvU-MdvdsRESTeyEFRmOS6EeS9IkSs",
+                    "1PNxeXuWVP33NFedILJt-7ZeHGN161egl",
+                    "12lwfA9zTCvej1PfJ0r7B1ZPYBtdl2jME",
+                    "1FA8aSsVIYh6cKFSQNjLsH5hFnV9-wmbo"
+                ]
+            },
+            {
+                label: "Podcast",
+                description: "Podcast Video",
+                ids: [
+                    "1dyvSPHI1MT44eHunVcDM7m95PAMt3S0m",
+                    "1RKWFH5B-SZ20DRG3Gb45LrHE-_CSuMRO",
+                    "1Lpg9MdjWZ4lkrfLl4EjMHzTGxFwJ2tg7",
+                    "1H-57h0iU328G4jdhG1QgknAHmSrZ5Cdy"
+                ]
+            },
+            {
+                label: "Long Format",
+                description: "Long Format Video",
+                ids: [
+                    "1NAZoV-4jrBPDt8Z76C35q_WfSeCQGsrw",
+                    "1rDXafkNxgHNQuyNcP1GGnZJz4WMQidfJ",
+                    "10_JIG9ImeVQbqaW7FDwfK4-3rRvuJ7jx",
+                    "1owuF5mW5u9eO7FmsTYOAlGx15z8iwLdn",
+                    "1lmf16eupVKXjDOjLFPRzQEP72DMgRoIJ",
+                    "1ntMaVe27rX1uYtT5RF8qB4TF23tfdx8r"
+                ]
+            },
+            {
+                label: "Fashion",
+                description: "Fashion Video",
+                ids: [
+                    "10S5TZ1zj52mqzF98S3plyUOyA3maHLXI",
+                    "1l_c3rdZTU9iqtKxsNi0ZgnchKdFfYFFc",
+                    "1stMvUawtT6fSmMkJjYfPHxzOlLNOOYBu"
+                ]
+            },
+            {
+                label: "Faceless",
+                description: "Faceless Video",
+                ids: [
+                    "18ljytrLTJd_eWU1EzEDkCAdAB87WtAYF",
+                    "1KGkeClPQYlsD5Ipc9JcTN6lc8dXFRdO2",
+                    "1XCCbEWqo5CdZoAW3yzJ0903p8FnTgqn1",
+                    "1bR3BzMERmjvFjS8UkM6KPb4KOY14T_wt",
+                    "1DpC_p85nQIviqu_Y0D7DrORHIP7hTYKg"
+                ]
+            },
+            {
+                label: "Event Recap",
+                description: "Event Recap Video",
+                ids: [
+                    "10wNwmNfVIKxT56EfcMOEU0z5C8W5ROpa",
+                    "1zH5w1c_E9_CR3hwAXW31OeHNOpm2YiRh"
+                ]
+            },
+            {
+                label: "Color Grading",
+                description: "Color Grading Video",
+                ids: [
+                    "1UfY7KTMN4BiOdkSCAwFyWt85adlw2eeR",
+                    "1yGLHWdaLAfIfxu9STOJuI8U6GgxSSQu6",
+                    "1Gym1koDw10IwgCgupPS15nOknTtveN9P",
+                    "1kKL-AVQSSNeIYXU2RCJuDPip7p-ikBbM",
+                    "1XoFuyJCkduphfLaG6jAEggBhDFLeTWJJ",
+                    "1Bd4Q6e1luKPPxXskn9craAXYcUwG5YCI"
+                ]
+            },
+            {
+                label: "AI Videos",
+                description: "AI Video",
+                ids: [
+                    "1h7fhg-wO7oPwCfQnqE9ZnjNnwhuEjbD4",
+                    "1Z-ejKWnzUCF4nm2wnmEW7PMPRjJJ4EdW",
+                    "1eSj5no0_8pm8wQSqHQGCLK4OdrB14Gx-",
+                    "1fuI8XEiIabXEXCuQGLtfNQ2f7GUCyD-y",
+                    "1WrR5Rv9vCU3dNsDOsGW6__NcWBYEjTrB"
+                ]
+            },
+            {
+                label: "360",
+                description: "360 Video",
+                ids: [
+                    "10FPxjq_F8peF7XteoSSSEjEmNgRCrnF6",
+                    "1-cvT_VD6Mgzx8pLfub_nFfkv4cJHy7FW",
+                    "1vUiZc5Ui6_unyTyK7IWHmSMecDhJ-uM7",
+                    "1N2d1E6zpwcSzH-0T41xKE8HzEIML7_pk",
+                    "1_8IFg0a2fBqCi-XBwhQHaSD1xfjeDyLC"
+                ]
+            },
+            {
+                label: "2D Animation",
+                description: "2D Animation Video",
+                ids: [
+                    "1jEl03eNeYGjowOWgvdrGVXwFmWelwiI-",
+                    "1wJD_eQ1qzPWbtcg36PP6EP0we3obNcrt",
+                    "18v7pqDdA4irCA35cHehWvANYVllFQohY",
+                    "1yck_bsmSUVknqAqZTz_jZ3vL1GIH6WAc",
+                    "1YA7WbP7i0CXBhlWnW4f1rXNglK-n-oXi"
+                ]
+            }
+        ];
+
+        const portfolioTabs = [
+            { value: "all", label: "All Overview" },
+            ...portfolioSections.map((section) => ({ value: section.label, label: section.label }))
+            // { value: "Clients Work", label: "Clients Work" }
+        ];
+
+        const portfolioItems = portfolioSections.flatMap((section) =>
+            section.ids.map((id, index) => ({
+                category: section.label,
+                title: `${section.label} ${String(index + 1).padStart(2, "0")}`,
+                description: `${section.description} • Google Drive Preview`,
+                href: drivePreviewUrl(id),
+                thumbnail: driveThumbnailUrl(id),
+                alt: `${section.label} video ${index + 1}`
+            }))
+        ).concat([
+            // {
+            //     category: "Clients Work",
+            //     title: "Clients Work Folder",
+            //     description: "Open Drive Folder",
+            //     href: "https://drive.google.com/drive/folders/1hnSLWvHG5yeRXBKqrpUYkfEvOEbgJN6D",
+            //     thumbnail: driveThumbnailUrl("1hnSLWvHG5yeRXBKqrpUYkfEvOEbgJN6D"),
+            //     alt: "Clients Work folder"
+            // }
+        ]);
+
+        function updateFilterNavState() {
+            const maxScrollLeft = portfolioFilterContainer.scrollWidth - portfolioFilterContainer.clientWidth;
+            const isScrollable = maxScrollLeft > 4;
+
+            filterPrevButton.style.display = isScrollable ? "inline-flex" : "none";
+            filterNextButton.style.display = isScrollable ? "inline-flex" : "none";
+
+            if (!isScrollable) {
+                return;
+            }
+
+            filterPrevButton.disabled = portfolioFilterContainer.scrollLeft <= 4;
+            filterNextButton.disabled = portfolioFilterContainer.scrollLeft >= maxScrollLeft - 4;
+        }
+
+        function scrollActiveFilterIntoView() {
+            const activeButton = portfolioFilterContainer.querySelector(".filter-btn.active");
+
+            if (activeButton) {
+                activeButton.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+            }
+        }
+
+        function renderPortfolioFilters() {
+            portfolioFilterContainer.innerHTML = portfolioTabs.map((tab) => `
+                <button class="filter-btn${tab.value === currentFilter ? " active" : ""}" data-filter="${tab.value}">${tab.label}</button>
+            `).join("");
+
+            portfolioFilterContainer.querySelectorAll(".filter-btn").forEach((button) => {
+                button.addEventListener("click", () => {
+                    currentFilter = button.dataset.filter;
+                    visibleAllCardsCount = initialAllCardsCount;
+                    renderPortfolioFilters();
+                    renderVideoCards();
+                    scrollActiveFilterIntoView();
+                });
+            });
+
+            updateFilterNavState();
+        }
+
+        function createVideoCardMarkup(item, index) {
+            const delayClass = index % 2 === 1 ? " delay-1" : "";
+
+            return `
+                <div class="video-card reveal${delayClass}" data-category="${item.category}">
+                    <a href="${item.href}" target="_blank" rel="noopener noreferrer" style="--thumb-image: url('${item.thumbnail}')"><img src="${item.thumbnail}" alt="${item.alt}" loading="lazy"></a>
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></div>
+                    <div class="video-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderVideoCards() {
+            const matchingCards = currentFilter === "all"
+                ? portfolioItems
+                : portfolioItems.filter((item) => item.category === currentFilter);
+
+            const visibleCards = currentFilter === "all"
+                ? matchingCards.slice(0, visibleAllCardsCount)
+                : matchingCards;
+
+            portfolioGrid.innerHTML = visibleCards.map((item, index) => createVideoCardMarkup(item, index)).join("");
+            observeRevealElements(portfolioGrid);
+
+            if (currentFilter === "all") {
+                loadMoreButton.style.display = matchingCards.length > initialAllCardsCount ? "inline-flex" : "none";
+                loadMoreButton.textContent = visibleAllCardsCount >= matchingCards.length ? "Show Less" : "Load More";
+            } else {
+                loadMoreButton.style.display = "none";
+            }
+        }
+
+        loadMoreButton.addEventListener("click", () => {
+            const allCardsVisible = visibleAllCardsCount >= portfolioItems.length;
+            visibleAllCardsCount = allCardsVisible ? initialAllCardsCount : visibleAllCardsCount + initialAllCardsCount;
+            renderVideoCards();
+        });
+
+        filterPrevButton.addEventListener("click", () => {
+            portfolioFilterContainer.scrollBy({ left: -320, behavior: "smooth" });
+        });
+
+        filterNextButton.addEventListener("click", () => {
+            portfolioFilterContainer.scrollBy({ left: 320, behavior: "smooth" });
+        });
+
+        portfolioFilterContainer.addEventListener("scroll", updateFilterNavState, { passive: true });
+        window.addEventListener("resize", updateFilterNavState);
+
+        renderPortfolioFilters();
+        renderVideoCards();
+        updateFilterNavState();
+
+
+
+
+    </script>
+</body>
+
+</html>
